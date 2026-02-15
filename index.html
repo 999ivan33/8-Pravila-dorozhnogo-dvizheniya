@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Организация дорожного движения / 8 класс</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            padding: 20px 10px;
+        }
+        .module-container {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0,20,40,0.12);
+            overflow: hidden;
+        }
+        .theory-section {
+            background: linear-gradient(145deg, #0b2a3e 0%, #123b54 100%);
+            color: white;
+            padding: 28px 32px;
+        }
+        .theory-section h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+            border-left: 6px solid #ffb347;
+            padding-left: 20px;
+        }
+        .theory-section h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin: 24px 0 12px 0;
+            color: #ffd966;
+        }
+        .theory-section h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin: 20px 0 8px 0;
+            color: #b5e6ff;
+        }
+        .theory-section ul, .theory-section p {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 8px;
+            opacity: 0.95;
+        }
+        .theory-section li {
+            margin-left: 24px;
+            margin-bottom: 4px;
+        }
+        .theory-section .highlight {
+            background: #1f5e8e;
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+        .test-panel {
+            padding: 32px;
+            background: #ffffff;
+        }
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+            background: #eef5fa;
+            padding: 16px 24px;
+            border-radius: 40px;
+        }
+        .test-header h3 {
+            font-weight: 600;
+            color: #0b2a3e;
+            font-size: 1.5rem;
+        }
+        .test-header .stats {
+            font-size: 1.1rem;
+            background: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .tasks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            margin-bottom: 32px;
+        }
+        .task-card {
+            background: #f9fcff;
+            border: 1px solid #dae6f0;
+            border-radius: 28px;
+            padding: 24px 28px;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+        }
+        .task-card:hover {
+            border-color: #a0c4e2;
+            box-shadow: 0 8px 18px rgba(0,60,100,0.08);
+        }
+        .task-question {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #0e3e5c;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .task-question .task-points {
+            background: #c7e2f5;
+            color: #035a8c;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        /* варианты */
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: white;
+            border-radius: 50px;
+            padding: 10px 20px;
+            border: 1px solid #cbdae7;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .option-item:hover {
+            background: #e2effb;
+            border-color: #7cb2d9;
+        }
+        .option-item input[type="radio"], 
+        .option-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        .option-text {
+            font-size: 1.05rem;
+        }
+
+        /* текстовый ввод */
+        .input-field {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 1rem;
+            border: 2px solid #cbdae7;
+            border-radius: 60px;
+            outline: none;
+            transition: 0.2s;
+        }
+        .input-field:focus {
+            border-color: #0b5f8b;
+            box-shadow: 0 0 0 3px rgba(11,95,139,0.2);
+        }
+
+        /* ordering */
+        .ordering-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .ordering-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 50px;
+            border: 1px solid #b9d3e9;
+            padding: 8px 12px 8px 20px;
+            gap: 12px;
+        }
+        .order-number {
+            width: 34px;
+            height: 34px;
+            background: #0e3e5c;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .order-text {
+            flex: 1;
+            font-size: 1.05rem;
+            padding: 8px 0;
+        }
+        .order-controls {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .move-btn {
+            background: #eaf1f9;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #0b2a3e;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+        .move-btn:hover:not(:disabled) {
+            background: #c9ddef;
+            border-color: #6d9ec0;
+        }
+        .move-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* true/false кнопки */
+        .bool-buttons {
+            display: flex;
+            gap: 20px;
+        }
+        .bool-btn {
+            flex: 1;
+            padding: 16px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 60px;
+            border: 2px solid #cbdae7;
+            background: white;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .bool-btn.selected-true {
+            background: #b9e0b9;
+            border-color: #2d7a2d;
+        }
+        .bool-btn.selected-false {
+            background: #f8d7da;
+            border-color: #b63e3e;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: white;
+            border: 2px solid #0b2a3e;
+            padding: 16px 40px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0b2a3e;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+        }
+        .btn-primary {
+            background: #0b2a3e;
+            color: white;
+            border: none;
+        }
+        .btn-primary:disabled {
+            background: #9bb7cf;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(0,40,70,0.2);
+        }
+
+        .result-box {
+            margin-top: 30px;
+            background: #e2f0f9;
+            border-radius: 40px;
+            padding: 28px;
+            text-align: center;
+        }
+        .score-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #003153;
+        }
+        .explanation-text {
+            font-size: 1.1rem;
+            margin: 10px 0 0;
+            color: #0d3f5c;
+        }
+        .error-message {
+            color: #b02a2a;
+            font-weight: 500;
+            margin: 10px 0;
+        }
+        footer {
+            font-size: 0.9rem;
+            color: #5c6f82;
+            text-align: center;
+            padding: 24px 0 10px;
+        }
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, #cbdae7, transparent);
+            margin: 28px 0 18px;
+        }
+    </style>
+</head>
+<body>
+<div class="module-container" id="moduleContainer">
+    <!-- ТЕОРИЯ (из конспекта) -->
+    <div class="theory-section">
+        <h1>🚦 Организация дорожного движения и обязанности пешеходов (8 класс)</h1>
+        <p><span class="highlight">Актуально на 2026 год</span></p>
+
+        <h2>1. Основные понятия</h2>
+        <ul>
+            <li><strong>Участник дорожного движения</strong> — водитель, пешеход, пассажир (человек, а не ТС).</li>
+            <li><strong>Дорога</strong> — обустроенная полоса земли или поверхность сооружения для движения.</li>
+        </ul>
+
+        <h2>2. Структура дороги</h2>
+        <ul>
+            <li><strong>Проезжая часть</strong> — для безрельсового транспорта.</li>
+            <li><strong>Тротуар</strong> — только для пешеходов.</li>
+            <li><strong>Обочина</strong> — край дороги, для пешеходов вне города и остановки.</li>
+            <li><strong>Разделительная полоса</strong> — разделяет встречные потоки.</li>
+            <li><strong>Трамвайные пути</strong> — для рельсового транспорта.</li>
+        </ul>
+
+        <h2>3. Регулирование</h2>
+        <ul>
+            <li>Разметка, знаки (8 групп), светофоры, регулировщик.</li>
+            <li>Регулировщик <strong>главнее</strong> светофора и знаков.</li>
+        </ul>
+
+        <h2>4. Обязанности пешехода (2026)</h2>
+        <ul>
+            <li>В городе — только по тротуарам.</li>
+            <li>Вне города — по обочине <strong>навстречу</strong> транспорту.</li>
+            <li>Ведёшь велосипед/самокат по обочине — <strong>по направлению</strong> движения.</li>
+            <li>Переходить по «зебре», подземным/надземным переходам. Если нет — под прямым углом, при хорошей видимости и не более 3 полос, без ограждений.</li>
+            <li><strong>Обязан убедиться в безопасности</strong>, внезапный выход запрещён.</li>
+        </ul>
+
+        <h3>СИМ (электросамокаты, моноколёса)</h3>
+        <ul>
+            <li>На пешеходном переходе <strong>спешиться</strong>.</li>
+            <li>Скорость до 25 км/ч в жилых зонах.</li>
+            <li>На тротуаре пешеход имеет приоритет.</li>
+        </ul>
+
+        <h3>Цифровая гигиена</h3>
+        <ul>
+            <li>Рекомендуется снимать наушники и капюшон при переходе (штрафы обсуждаются).</li>
+            <li><strong>Световозвращатели (фликеры)</strong> обязательны вне населённых пунктов и крайне рекомендуются в городе.</li>
+        </ul>
+
+        <h3>Железнодорожные пути</h3>
+        <ul>
+            <li>Запрещено переходить в наушниках.</li>
+            <li>Не заходить за шлагбаум при его закрытии.</li>
+        </ul>
+
+        <h2>5. Категорические запреты</h2>
+        <ul>
+            <li>Выходить, не убедившись в безопасности.</li>
+            <li>Переходить при наличии разделительного ограждения.</li>
+            <li>Движение по автомагистралям (зелёные знаки).</li>
+            <li>Переходить вне перехода, если 4 и более полос.</li>
+        </ul>
+        <p style="margin-top: 16px;">⭐ <strong>Запомни:</strong> безопасность = правила + внимание!</p>
+    </div>
+
+    <!-- ТЕСТОВАЯ ЧАСТЬ -->
+    <div class="test-panel" id="testPanel">
+        <div class="test-header">
+            <h3>📋 Проверка знаний</h3>
+            <div class="stats" id="stats">0 / 0 вопросов</div>
+        </div>
+
+        <div id="tasksContainer" class="tasks-list"></div>
+
+        <div class="action-buttons" id="actionButtons">
+            <button class="btn btn-primary" id="checkBtn" disabled>✅ Проверить все</button>
+            <button class="btn" id="resetBtn">🔄 Пройти заново</button>
+        </div>
+
+        <div id="resultPanel" class="result-box" style="display: none;"></div>
+        <footer>© Обучение ПДД 2026 | На основе конспекта 8 класса</footer>
+    </div>
+</div>
+
+<script>
+(function() {
+    // ------ БАНК ВОПРОСОВ (20 шт) на основе конспекта ------
+    const tasksBank = [
+        // 1. single
+        { id: 1, type: "single", points: 10,
+          question: "Кто НЕ является участником дорожного движения?",
+          options: ["Водитель", "Пешеход", "Пассажир", "Автомобиль"],
+          correct: 3,
+          explanation: "Участник — человек (водитель, пешеход, пассажир). Автомобиль — транспортное средство." },
+        // 2. single
+        { id: 2, type: "single", points: 10,
+          question: "Как должен двигаться пешеход вне населённого пункта по обочине?",
+          options: ["В любом направлении", "По направлению движения транспорта", "Навстречу транспорту", "Только по тротуару"],
+          correct: 2,
+          explanation: "Вне города по обочине нужно идти НАВСТРЕЧУ транспорту, чтобы видеть машины." },
+        // 3. single
+        { id: 3, type: "single", points: 10,
+          question: "Что главнее на дороге: сигналы светофора или регулировщика?",
+          options: ["Светофор", "Регулировщик", "Они равны", "Знаки приоритета"],
+          correct: 1,
+          explanation: "Указания регулировщика главнее сигналов светофора и дорожных знаков." },
+        // 4. single
+        { id: 4, type: "single", points: 10,
+          question: "Какой элемент дороги предназначен только для пешеходов?",
+          options: ["Проезжая часть", "Обочина", "Тротуар", "Разделительная полоса"],
+          correct: 2,
+          explanation: "Тротуар — зона только для пешеходов." },
+        // 5. single
+        { id: 5, type: "single", points: 10,
+          question: "Разрешено ли переходить дорогу вне перехода, если на ней 4 полосы движения?",
+          options: ["Да, если нет машин", "Да, под прямым углом", "Нет, запрещено", "Только в светлое время"],
+          correct: 2,
+          explanation: "Категорический запрет: при 4 и более полосах переходить вне перехода нельзя." },
+        // 6. single
+        { id: 6, type: "single", points: 10,
+          question: "Какой максимальной скоростью ограничены СИМ (электросамокаты) в жилой зоне?",
+          options: ["15 км/ч", "20 км/ч", "25 км/ч", "30 км/ч"],
+          correct: 2,
+          explanation: "В жилых и пешеходных зонах скорость СИМ до 25 км/ч." },
+
+        // 7. multiple
+        { id: 7, type: "multiple", points: 15,
+          question: "Какие из перечисленных действий ОБЯЗАН выполнить пешеход при переходе дороги?",
+          options: ["Убедиться в безопасности", "Переходить под прямым углом (если нет перехода)", "Снять наушники (рекомендация, но обсуждается)", "Идти как можно быстрее"],
+          correct: [0, 1],
+          explanation: "Обязан убедиться в безопасности и переходить под прямым углом при отсутствии перехода. Наушники — пока рекомендация (не обязанность по ПДД 2026)." },
+        // 8. multiple
+        { id: 8, type: "multiple", points: 15,
+          question: "Какие требования к использованию СИМ (электросамокатов) действуют с 2026 г.?",
+          options: ["Спешиваться на пешеходном переходе", "Скорость до 35 км/ч", "Пешеход на тротуаре имеет приоритет", "Запрещено ездить по тротуарам"],
+          correct: [0, 2],
+          explanation: "Спешивание на переходе обязательно, скорость до 25 км/ч, приоритет пешехода. Полного запрета тротуаров нет." },
+        // 9. multiple
+        { id: 9, type: "multiple", points: 15,
+          question: "Какие элементы входят в структуру дороги?",
+          options: ["Проезжая часть", "Тротуар", "Прилегающая территория", "Обочина"],
+          correct: [0, 1, 3],
+          explanation: "Дорога включает проезжую часть, тротуар, обочину, разделительную полосу, трамвайные пути. Прилегающая территория — не элемент дороги." },
+        // 10. multiple
+        { id: 10, type: "multiple", points: 15,
+          question: "В каких случаях запрещено переходить дорогу?",
+          options: ["Есть разделительное ограждение", "Дорога имеет 3 полосы и хороший обзор", "В зоне видимости подземный переход", "На автомагистрали"],
+          correct: [0, 2, 3],
+          explanation: "При наличии ограждения, в зоне подземного перехода (надо использовать его), на автомагистралях — запрет. 3 полосы и хороший обзор — можно, если нет перехода." },
+        // 11. multiple
+        { id: 11, type: "multiple", points: 15,
+          question: "Что из перечисленного относится к средствам регулирования дорожного движения?",
+          options: ["Разметка", "Дорожные знаки", "Ближний свет фар", "Регулировщик"],
+          correct: [0, 1, 3],
+          explanation: "Светофоры, разметка, знаки, регулировщик. Ближний свет — не средство регулирования." },
+
+        // 12. input
+        { id: 12, type: "input", points: 10,
+          question: "Как называется край дороги, который используется для движения пешеходов вне населённого пункта? (одно слово)",
+          correct: ["обочина", "обочина"],
+          explanation: "Это обочина." },
+        // 13. input
+        { id: 13, type: "input", points: 10,
+          question: "Человек, ведущий велосипед по обочине вне города, должен двигаться ... движению транспорта. (одно слово: по направлению / навстречу)",
+          correct: ["по направлению", "по направлению"],
+          explanation: "Если ведёшь велосипед/СИМ, нужно идти ПО НАПРАВЛЕНИЮ движения, в отличие от пешехода." },
+        // 14. input
+        { id: 14, type: "input", points: 10,
+          question: "Как называются светоотражающие элементы, которые пешеходы обязаны носить вне населённых пунктов? (одно слово)",
+          correct: ["фликеры", "световозвращатели"],
+          explanation: "Фликеры или световозвращатели." },
+        // 15. input
+        { id: 15, type: "input", points: 10,
+          question: "При пересечении дороги по 'зебре' пользователь СИМ обязан ... (глагол).",
+          correct: ["спешиться", "слезть", "спуститься"],
+          explanation: "Нужно спешиться и вести устройство рядом." },
+
+        // 16. ordering
+        { id: 16, type: "ordering", points: 20,
+          question: "Установите правильную последовательность действий пешехода при переходе дороги (от начала до конца):",
+          items: ["Найти пешеходный переход или безопасное место", "Убедиться, что все машины остановились / их нет", "Переходить дорогу, продолжая смотреть по сторонам", "Выйти на проезжую часть под прямым углом"],
+          correctOrder: [0, 1, 3, 2],
+          explanation: "Сначала найти переход, убедиться в безопасности, затем выходить под прямым углом и переходить, следя за дорогой." },
+        // 17. ordering
+        { id: 17, type: "ordering", points: 20,
+          question: "Расположите элементы дороги в порядке от центра дороги к краю (слева направо):",
+          items: ["Разделительная полоса", "Проезжая часть", "Обочина", "Тротуар"],
+          correctOrder: [0, 1, 2, 3],
+          explanation: "Центр — разделительная полоса, затем проезжая часть, обочина, тротуар (самый край)." },
+        // 18. ordering
+        { id: 18, type: "ordering", points: 20,
+          question: "Расположите средства регулирования в порядке убывания главенства (самое главное → менее главное):",
+          items: ["Регулировщик", "Светофор", "Дорожные знаки", "Дорожная разметка"],
+          correctOrder: [0, 1, 2, 3],
+          explanation: "Регулировщик главнее светофора, светофор главнее знаков, знаки главнее разметки (но разметка тоже обязательна)." },
+
+        // 19. true_false
+        { id: 19, type: "true_false", points: 10,
+          question: "В 2026 году использование наушников при переходе дороги официально запрещено и карается штрафом во всех регионах России.",
+          correct: false,
+          explanation: "Пока это настоятельная рекомендация МЧС/ГИБДД, обсуждается введение штрафов, но федерального запрета ещё нет." },
+        // 20. true_false
+        { id: 20, type: "true_false", points: 10,
+          question: "Водитель, пешеход и пассажир являются участниками дорожного движения.",
+          correct: true,
+          explanation: "Верно, это три категории участников." }
+    ];
+
+    // -------------------- СОСТОЯНИЕ --------------------
+    let currentTasks = [];             // выбранные 8-10 заданий
+    let answers = {};                  // { taskId: value }
+    let showResults = false;
+    let totalScore = 0;
+
+    // DOM элементы
+    const tasksContainer = document.getElementById('tasksContainer');
+    const checkBtn = document.getElementById('checkBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const resultPanel = document.getElementById('resultPanel');
+    const statsEl = document.getElementById('stats');
+
+    // -------------------- УТИЛИТЫ --------------------
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    // Выбор 8-10 случайных вопросов с гарантией всех типов
+    function selectRandomTasks(bank, min = 8, max = 10) {
+        const types = ['single', 'multiple', 'input', 'ordering', 'true_false'];
+        const questionsByType = {};
+        types.forEach(t => questionsByType[t] = bank.filter(q => q.type === t));
+
+        // выбираем по одному каждого типа
+        const selected = [];
+        types.forEach(t => {
+            if (questionsByType[t].length) {
+                const idx = Math.floor(Math.random() * questionsByType[t].length);
+                selected.push(questionsByType[t][idx]);
+                questionsByType[t].splice(idx, 1);
+            }
+        });
+
+        const remaining = bank.filter(q => !selected.some(s => s.id === q.id));
+        const shuffledRemaining = shuffleArray([...remaining]);
+
+        const needed = (Math.floor(Math.random() * (max - min + 1)) + min) - selected.length;
+        if (needed > 0) {
+            selected.push(...shuffledRemaining.slice(0, needed));
+        }
+
+        // финальное перемешивание
+        return shuffleArray(selected);
+    }
+
+    // перемешивание для ordering (индексы)
+    function shuffleOrderingIndices(correctOrder, itemsLength) {
+        if (itemsLength <= 1) return [0];
+        let indices = Array.from({length: itemsLength}, (_, i) => i);
+        let shuffled;
+        let attempts = 0;
+        do {
+            shuffled = shuffleArray([...indices]);
+            attempts++;
+        } while (JSON.stringify(shuffled) === JSON.stringify(correctOrder) && attempts < 30);
+        return shuffled;
+    }
+
+    // обновить статистику ответов
+    function updateStats() {
+        const answered = Object.keys(answers).length;
+        statsEl.innerText = `${answered} / ${currentTasks.length} вопросов`;
+    }
+
+    // проверка заполненности всех заданий
+    function allTasksAnswered() {
+        if (!currentTasks.length) return false;
+        return currentTasks.every(task => {
+            const ans = answers[task.id];
+            if (ans === undefined || ans === null) return false;
+            if (Array.isArray(ans) && task.type === 'multiple') return ans.length > 0;
+            if (task.type === 'input' && typeof ans === 'string') return ans.trim() !== '';
+            if (task.type === 'ordering' && Array.isArray(ans)) return ans.length === task.items.length;
+            return true;
+        });
+    }
+
+    // -------------------- ОТРИСОВКА ТЕКУЩИХ ЗАДАНИЙ --------------------
+    function renderTasks() {
+        if (!currentTasks.length) return;
+        tasksContainer.innerHTML = '';
+        answers = {};
+        showResults = false;
+        resultPanel.style.display = 'none';
+        checkBtn.disabled = true;
+
+        currentTasks.forEach(task => {
+            const card = document.createElement('div');
+            card.className = 'task-card';
+            card.dataset.taskId = task.id;
+            card.dataset.taskType = task.type;
+
+            // заголовок
+            const header = document.createElement('div');
+            header.className = 'task-question';
+            header.innerHTML = `<span>${task.question}</span><span class="task-points">${task.points} баллов</span>`;
+            card.appendChild(header);
+
+            // контейнер для вариантов
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options-group';
+
+            if (task.type === 'single') {
+                task.options.forEach((opt, idx) => {
+                    const label = document.createElement('label');
+                    label.className = 'option-item';
+                    label.innerHTML = `
+                        <input type="radio" name="task_${task.id}" value="${idx}">
+                        <span class="option-text">${opt}</span>
+                    `;
+                    label.querySelector('input').addEventListener('change', (e) => {
+                        answers[task.id] = parseInt(e.target.value);
+                        updateStats();
+                        checkBtn.disabled = !allTasksAnswered();
+                    });
+                    optionsDiv.appendChild(label);
+                });
+            }
+            else if (task.type === 'multiple') {
+                task.options.forEach((opt, idx) => {
+                    const label = document.createElement('label');
+                    label.className = 'option-item';
+                    label.innerHTML = `
+                        <input type="checkbox" name="task_${task.id}" value="${idx}">
+                        <span class="option-text">${opt}</span>
+                    `;
+                    const cb = label.querySelector('input');
+                    cb.addEventListener('change', () => {
+                        let selected = answers[task.id] || [];
+                        if (cb.checked) selected.push(idx);
+                        else selected = selected.filter(v => v !== idx);
+                        answers[task.id] = selected;
+                        updateStats();
+                        checkBtn.disabled = !allTasksAnswered();
+                    });
+                    optionsDiv.appendChild(label);
+                });
+            }
+            else if (task.type === 'input') {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'input-field';
+                input.placeholder = 'Введите ответ...';
+                input.addEventListener('input', (e) => {
+                    answers[task.id] = e.target.value.trim();
+                    updateStats();
+                    checkBtn.disabled = !allTasksAnswered();
+                });
+                optionsDiv.appendChild(input);
+            }
+            else if (task.type === 'true_false') {
+                const boolDiv = document.createElement('div');
+                boolDiv.className = 'bool-buttons';
+                const trueBtn = document.createElement('button');
+                trueBtn.className = 'bool-btn';
+                trueBtn.innerText = 'Верно';
+                const falseBtn = document.createElement('button');
+                falseBtn.className = 'bool-btn';
+                falseBtn.innerText = 'Неверно';
+
+                const setActive = (val) => {
+                    trueBtn.classList.toggle('selected-true', val === true);
+                    falseBtn.classList.toggle('selected-false', val === false);
+                    answers[task.id] = val;
+                    updateStats();
+                    checkBtn.disabled = !allTasksAnswered();
+                };
+
+                trueBtn.addEventListener('click', () => setActive(true));
+                falseBtn.addEventListener('click', () => setActive(false));
+
+                boolDiv.appendChild(trueBtn);
+                boolDiv.appendChild(falseBtn);
+                optionsDiv.appendChild(boolDiv);
+            }
+            else if (task.type === 'ordering') {
+                // генерируем случайный порядок
+                const shuffled = shuffleOrderingIndices(task.correctOrder, task.items.length);
+                answers[task.id] = shuffled; // начальный порядок
+                updateStats();
+                checkBtn.disabled = !allTasksAnswered();
+
+                const orderingContainer = document.createElement('div');
+                orderingContainer.className = 'ordering-container';
+                orderingContainer.dataset.taskId = task.id;
+                renderOrderingItems(orderingContainer, task, shuffled);
+                optionsDiv.appendChild(orderingContainer);
+            }
+
+            card.appendChild(optionsDiv);
+            tasksContainer.appendChild(card);
+        });
+    }
+
+    // специализированное создание ordering элементов (с багфиксами)
+    function renderOrderingItems(container, task, currentOrderIndices) {
+        container.innerHTML = '';
+        currentOrderIndices.forEach((itemIdx, pos) => {
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'ordering-item';
+            itemDiv.dataset.originalIndex = itemIdx;
+            itemDiv.innerHTML = `
+                <div class="order-number">${pos + 1}</div>
+                <div class="order-text">${escapeHtml(task.items[itemIdx])}</div>
+                <div class="order-controls">
+                    <button type="button" class="move-btn up" ${pos === 0 ? 'disabled' : ''} title="Поднять">↑</button>
+                    <button type="button" class="move-btn down" ${pos === currentOrderIndices.length - 1 ? 'disabled' : ''} title="Опустить">↓</button>
+                </div>
+            `;
+            container.appendChild(itemDiv);
+        });
+        attachOrderingHandlers(container, task);
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function attachOrderingHandlers(container, task) {
+        container.addEventListener('click', (e) => {
+            const btn = e.target.closest('.move-btn');
+            if (!btn || btn.disabled) return;
+            const item = btn.closest('.ordering-item');
+            const items = Array.from(container.children);
+            const currentIdx = items.indexOf(item);
+            const dir = btn.classList.contains('up') ? -1 : 1;
+            const newIdx = currentIdx + dir;
+            if (newIdx < 0 || newIdx >= items.length) return;
+
+            // текущий порядок (индексы original)
+            const currentOrder = items.map(it => parseInt(it.dataset.originalIndex));
+            // меняем местами
+            [currentOrder[currentIdx], currentOrder[newIdx]] = [currentOrder[newIdx], currentOrder[currentIdx]];
+
+            // сохраняем ответ
+            answers[task.id] = currentOrder;
+            updateStats();
+            checkBtn.disabled = !allTasksAnswered();
+
+            // перестроить DOM
+            renderOrderingItems(container, task, currentOrder);
+        });
+    }
+
+    // -------------------- ПРОВЕРКА --------------------
+    function checkAnswers() {
+        if (!allTasksAnswered()) return;
+
+        let correctCount = 0;
+        let totalPointsPossible = 0;
+        const explanations = [];
+
+        currentTasks.forEach(task => {
+            const userAnswer = answers[task.id];
+            let isCorrect = false;
+            totalPointsPossible += task.points;
+
+            if (task.type === 'single') {
+                isCorrect = (userAnswer === task.correct);
+            } else if (task.type === 'multiple') {
+                const correctArr = task.correct;
+                const userArr = userAnswer || [];
+                isCorrect = (userArr.length === correctArr.length && userArr.every(v => correctArr.includes(v)));
+            } else if (task.type === 'input') {
+                const correctVariants = task.correct.map(s => s.toLowerCase().trim());
+                isCorrect = correctVariants.includes((userAnswer || '').toLowerCase().trim());
+            } else if (task.type === 'true_false') {
+                isCorrect = (userAnswer === task.correct);
+            } else if (task.type === 'ordering') {
+                isCorrect = JSON.stringify(userAnswer) === JSON.stringify(task.correctOrder);
+            }
+
+            if (isCorrect) correctCount += task.points;
+            explanations.push({
+                question: task.question,
+                isCorrect,
+                explanation: task.explanation
+            });
+        });
+
+        totalScore = correctCount;
+        showResults = true;
+        resultPanel.style.display = 'block';
+        let html = `<div class="score-text">${correctCount} / ${totalPointsPossible} баллов</div>`;
+        html += '<div style="text-align:left; margin-top:20px;">';
+        explanations.forEach(e => {
+            html += `<p style="margin:12px 0; background:white; padding:12px 20px; border-radius:50px;"><strong>${e.isCorrect ? '✅' : '❌'}</strong> ${e.question}<br><small style="color:#0d4b6e;">➡️ ${e.explanation}</small></p>`;
+        });
+        html += '</div>';
+        resultPanel.innerHTML = html;
+        checkBtn.disabled = true;  // после проверки кнопка неактивна
+    }
+
+    // сброс
+    function resetTest() {
+        currentTasks = selectRandomTasks(tasksBank, 8, 10);
+        renderTasks();
+    }
+
+    // инициализация
+    function init() {
+        resetTest(); // первый набор
+        checkBtn.addEventListener('click', checkAnswers);
+        resetBtn.addEventListener('click', resetTest);
+    }
+
+    // старт
+    init();
+})();
+</script>
+</body>
+</html>
